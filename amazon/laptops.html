@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Laptops</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            text-align: center;
+        }
+        .laptop-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        .laptop-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            padding: 15px;
+            width: 250px;
+            text-align: center;
+        }
+        .laptop-card img {
+            max-width: 100%;
+            border-radius: 5px;
+            height: 150px;
+            object-fit: contain;
+        }
+        .laptop-card a {
+            text-decoration: none;
+            color: #1a73e8;
+            font-weight: bold;
+        }
+        .laptop-card p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Amazon Laptops</h1>
+    <div class="laptop-container" id="laptop-container">
+        <!-- Laptops will be displayed here -->
+    </div>
+
+    <script>
+        async function loadLaptops() {
+            try {
+                const response = await fetch('laptops.json'); // Make sure laptops.json is in the same folder
+                const laptops = await response.json();
+
+                const container = document.getElementById('laptop-container');
+                laptops.forEach(laptop => {
+                    const card = document.createElement('div');
+                    card.className = 'laptop-card';
+                    card.innerHTML = `
+                        <img src="${laptop.image}" alt="${laptop.title}">
+                        <h3>${laptop.title}</h3>
+                        <p>Price: ${laptop.price}</p>
+                        <a href="${laptop.link}" target="_blank">View on Amazon</a>
+                    `;
+                    container.appendChild(card);
+                });
+            } catch (error) {
+                console.error('Error loading JSON:', error);
+            }
+        }
+
+        loadLaptops();
+    </script>
+</body>
+</html>
